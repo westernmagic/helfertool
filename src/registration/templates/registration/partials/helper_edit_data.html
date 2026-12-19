@@ -4,15 +4,19 @@
 
 <div class="row">
     <div class="col-lg-6">
-        {% bootstrap_field form.firstname layout="floating" %}
-    </div>
-
-    <div class="col-lg-6">
-        {% bootstrap_field form.surname layout="floating" %}
+        {% bootstrap_field form.name layout="floating" %}
     </div>
 
     <div class="col-lg-6">
         {% bootstrap_field form.email layout="floating" %}
+    </div>
+
+    <div class="col-lg-6">
+        {% bootstrap_field form.pronouns layout="floating" %}
+    </div>
+
+    <div class="col-lg-6">
+        {% bootstrap_field form.organisation layout="floating" %}
     </div>
 
     {% if form.mxid %}

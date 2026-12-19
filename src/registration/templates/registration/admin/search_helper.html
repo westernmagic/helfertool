@@ -9,7 +9,7 @@
         {% bootstrap_form form layout="floating" %}
 
         <p class="text-muted">
-            {% blocktrans %}You can use first name, surname, email or phone number of the helper.{% endblocktrans %}
+            {% blocktrans %}You can search by name, email or phone number.{% endblocktrans %}
 
             {% if event.badges %}
                 {% trans "Additionally, you can also enter/scan a badge barcode." %}
@@ -25,7 +25,7 @@
             <ul class="list-group">
                 {% for helper in result %}
                     <li class="list-group-item">
-                        <a href="{% url 'view_helper' event.url_name helper.pk %}">{{ helper.full_name }}</a><br/>
+                        <a href="{% url 'view_helper' event.url_name helper.pk %}">{{ helper.name }}</a><br/>
 
                         {{ helper.all_jobs|join:', ' }}
 

@@ -24,7 +24,7 @@
         <div class="alert alert-info">
             <strong>{{ last_item_name }}</strong><br/>
 
-            {% blocktrans trimmed with name as last_helper.full_name %}
+            {% blocktrans trimmed with last_helper=last_helper.name %}
                 Assigned to {{ last_helper }}
             {% endblocktrans %}
 

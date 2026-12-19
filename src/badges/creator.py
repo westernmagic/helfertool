@@ -48,11 +48,12 @@ class BadgeCreator:
     def add_badge(self, badge):
         design = badge.get_design()
         role = badge.get_role()
+        firstname, surname = badge.get_name_texts()
 
         tmp = {
             # texts
-            "firstname": self._latex_escape(badge.get_firstname_text()),
-            "surname": self._latex_escape(badge.get_surname_text()),
+            "firstname": self._latex_escape(firstname),
+            "surname": self._latex_escape(surname),
             "job": self._latex_escape(badge.get_job_text()),
             "shift": self._latex_escape(badge.get_shift_text(self.settings)),
             "role": self._latex_escape(badge.get_role_text(self.settings)),

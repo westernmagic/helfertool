@@ -14,7 +14,7 @@
 
         <ul>
             {% for h in helpers %}
-                <li><a href="{% url 'view_helper' event.url_name h.pk %}">{{ h.full_name }}</a></li>
+                <li><a href="{% url 'view_helper' event.url_name h.pk %}">{{ h.name }}</a></li>
             {% endfor %}
         </ul>
     {% endif %}

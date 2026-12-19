@@ -62,7 +62,7 @@
                             <div class="col-12 col-xl-3 py-1">
                                 {% if entry.helper %}
                                     <span class="d-xl-none fw-bold">{% trans "Helper" %}:</span>
-                                    <a href="{% url 'view_helper' event.url_name entry.helper.pk %}">{{ entry.helper.full_name }}</a>
+                                    <a href="{% url 'view_helper' event.url_name entry.helper.pk %}">{{ entry.helper.name }}</a>
                                 {% endif %}
                             </div>
                             <div class="col-12 col-xl-3 py-1">

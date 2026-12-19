@@ -1,4 +1,4 @@
-{% load i18n %}{% autoescape off %}{% blocktranslate %}Hello {{ firstname }},
+{% load i18n %}{% autoescape off %}{% blocktranslate %}Hello {{ name }},
 
 your password for {{ page_title }} has been successfully reset.
 

@@ -28,9 +28,9 @@ class DateTimePicker(forms.SplitDateTimeWidget):
 
 
 def user_label_from_instance(obj):
-    if obj.first_name and obj.last_name:
-        return "{} ({})".format(obj.get_full_name(), obj.get_username())
-    return obj.get_username()
+    name = obj.get_full_name()
+    username = obj.get_username()
+    return f"{name} ({username})" if name else username
 
 
 class SingleUserSelectWidget(ModelSelect2Widget):

@@ -1,5 +1,5 @@
 {% load i18n toolsettings %}{% djangosetting "PAGE_TITLE" as page_title %}{% autoescape off %}
-{% blocktranslate with firstname=user.first_name %}Hello {{ firstname }},
+{% blocktranslate with name=user.get_full_name %}Hello {{ name }},
 
 you're receiving this email because you requested a password reset for {{ page_title }}.
 

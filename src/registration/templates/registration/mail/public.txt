@@ -1,4 +1,4 @@
-{% load i18n %}{% blocktrans with firstname=user.firstname|safe %}Hello {{ firstname }},
+{% load i18n %}{% blocktrans with name=user.name|safe %}Hello {{ name }},
 
 you registered for the following shifts:{% endblocktrans %}
 {% for shift in user.shifts.all %}

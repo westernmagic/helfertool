@@ -7,7 +7,7 @@
     {% has_access helper "ACCESS_HELPER_RESEND" as user_helper_resend %}
     {% has_access_event_or_job event "ACCESS_JOB_EDIT_HELPERS" as user_any_job_edit_helpers %}
 
-    <h1>{{ helper.full_name }}</h1>
+    <h1>{{ helper.name }}</h1>
 
     {# fist: warnings #}
     {% if helper.has_missed_shift %}

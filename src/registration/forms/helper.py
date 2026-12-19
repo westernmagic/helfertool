@@ -2,7 +2,6 @@ from django import forms
 from django.conf import settings
 from django.core.exceptions import ValidationError
 from django.db.models import Q
-from django.db.models.functions import Greatest
 from django.utils import translation
 from django.utils.translation import gettext_lazy as _
 
@@ -20,7 +19,7 @@ from .widgets import ShiftTableWidget
 
 # we want to be able to run without psycopg2 for development
 try:
-    from django.contrib.postgres.search import TrigramSimilarity
+    from django.contrib.postgres.search import TrigramWordSimilarity
 except ImportError:
     pass
 
@@ -320,7 +319,7 @@ class HelperSearchForm(forms.Form):
 
         if settings.SEARCH_SIMILARITY_DISABLED:
             # traditional direct-matching
-            searchfilter = Q(firstname__icontains=p) | Q(surname__icontains=p) | Q(email__icontains=p)
+            searchfilter = Q(name__icontains=p) | Q(email__icontains=p)
             if include_sensitive:
                 searchfilter = searchfilter | Q(phone__icontains=p)
             data = self.event.helper_set.filter(searchfilter)
@@ -331,13 +330,7 @@ class HelperSearchForm(forms.Form):
                 searchfilter = searchfilter | Q(phone__icontains=p)
 
             data = (
-                self.event.helper_set.annotate(
-                    similarity_fn=TrigramSimilarity("firstname", p),
-                    similarity_sn=TrigramSimilarity("surname", p),
-                )
-                .annotate(
-                    similarity=Greatest("similarity_fn", "similarity_sn"),
-                )
+                self.event.helper_set.annotate(similarity=TrigramWordSimilarity(p, "name"))
                 .filter(searchfilter)
                 .order_by("-similarity")
             )

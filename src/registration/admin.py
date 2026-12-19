@@ -5,8 +5,7 @@ from .models import Event, EventAdminRoles, EventArchive, Job, JobAdminRoles, Sh
 
 class HelperAdmin(admin.ModelAdmin):
     search_fields = [
-        "firstname",
-        "surname",
+        "name",
         "email",
     ]
 

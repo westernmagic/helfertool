@@ -93,8 +93,7 @@ def xlsx(buffer, event, jobs, date, include_sensitive):
         column = Iterator()
 
         # header
-        worksheet.write(0, column.next(), _("First name"), bold)
-        worksheet.write(0, column.next(), _("Surname"), bold)
+        worksheet.write(0, column.next(), _("Name"), bold)
         worksheet.write(0, column.next(), _("E-Mail"), bold)
         worksheet.set_column(0, column.get(), 30)
 
@@ -116,6 +115,10 @@ def xlsx(buffer, event, jobs, date, include_sensitive):
 
         worksheet.write(0, column.next(), _("Comment"), bold)
         worksheet.set_column(column.get(), column.get(), 50)
+        worksheet.write(0, column.next(), _("Pronouns"), bold)
+        worksheet.set_column(column.get(), column.get(), 20)
+        worksheet.write(0, column.next(), _("Organisation"), bold)
+        worksheet.set_column(column.get(), column.get(), 30)
 
         # last column, needed for merge later
         last_column = column.get()
@@ -154,8 +157,7 @@ def add_helpers(worksheet, row, column, event, job, helpers, multiple_shifts_for
         if num_shifts + num_jobs > 1:
             cell_format = multiple_shifts_format
 
-        worksheet.write(row.get(), column.next(), escape(helper.firstname), cell_format)
-        worksheet.write(row.get(), column.next(), escape(helper.surname), cell_format)
+        worksheet.write(row.get(), column.next(), escape(helper.name), cell_format)
         worksheet.write(row.get(), column.next(), escape(helper.email), cell_format)
         if event.ask_phone and include_sensitive:
             worksheet.write(row.get(), column.next(), escape(helper.phone), cell_format)
@@ -168,3 +170,5 @@ def add_helpers(worksheet, row, column, event, job, helpers, multiple_shifts_for
                 row.get(), column.next(), escape(str(helper.get_infection_instruction_short())), cell_format
             )
         worksheet.write(row.get(), column.next(), escape(helper.comment), cell_format)
+        worksheet.write(row.get(), column.next(), escape(helper.pronouns), cell_format)
+        worksheet.write(row.get(), column.next(), escape(helper.organisation), cell_format)

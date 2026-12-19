@@ -5,7 +5,8 @@ from django.contrib.auth.decorators import login_required
 from django.contrib.auth.forms import PasswordChangeForm, SetPasswordForm
 from django.core.mail import EmailMessage
 from django.core.paginator import Paginator
-from django.db.models import Q
+from django.db.models import Q, Value
+from django.db.models.functions import Concat, Trim
 from django.shortcuts import render, redirect, get_object_or_404
 from django.template.loader import get_template
 from django.urls import reverse
@@ -42,7 +43,7 @@ def add_user(request):
         # if not password was set, send mail to user
         if no_password:
             context = {
-                "firstname": user.first_name,
+                "name": user.get_full_name(),
                 "username": user.username,
                 "page_title": settings.PAGE_TITLE,
                 "contact_mail": settings.CONTACT_MAIL,
@@ -243,21 +244,16 @@ def list_users(request):
         return nopermission(request)
 
     # get users based on search term
-    search = request.GET.get("search")
+    search = request.GET.get("search", "")
+    all_users = (
+        get_user_model()
+        .objects.annotate(display_name=Trim(Concat("first_name", Value(" "), "last_name")))
+        .order_by("display_name", "username")
+    )
     if search:
-        all_users = (
-            get_user_model()
-            .objects.filter(
-                Q(username__icontains=search)
-                | Q(first_name__icontains=search)
-                | Q(last_name__icontains=search)
-                | Q(email__icontains=search)
-            )
-            .order_by("last_name")
+        all_users = all_users.filter(
+            Q(username__icontains=search) | Q(display_name__icontains=search) | Q(email__icontains=search)
         )
-    else:
-        all_users = get_user_model().objects.all().order_by("last_name")
-        search = ""
 
     # apply filters
     filterstr = request.GET.get("filter")

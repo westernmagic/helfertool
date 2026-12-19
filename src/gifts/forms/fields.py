@@ -74,7 +74,7 @@ class PresenceField(ChoiceField):
             choices=choices,
             initial=initial,
             disabled=disabled,
-            label=helpershift.helper.full_name,
+            label=helpershift.helper.name,
         )
 
     def clean(self, value):

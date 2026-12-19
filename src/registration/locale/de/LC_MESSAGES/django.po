@@ -18,16 +18,6 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Poedit 3.8\n"
 
-#: registration/export/excel.py:96 registration/models/helper.py:111
-#: registration/templates/registration/partials/helpers_table.html:30
-msgid "First name"
-msgstr "Vorname"
-
-#: registration/export/excel.py:97 registration/models/helper.py:116
-#: registration/templates/registration/partials/helpers_table.html:33
-msgid "Surname"
-msgstr "Nachname"
-
 #: registration/export/excel.py:98 registration/models/event.py:178
 #: registration/models/helper.py:120
 #: registration/templates/registration/partials/helper_view_data.html:21
@@ -82,6 +72,14 @@ msgstr "Koordinator:innen"
 #: registration/templates/registration/partials/helper_view_data.html:16
 msgid "Name"
 msgstr "Name"
+
+#: registration/models/helper.py registration/templates/registration/partials/helper_view_data.html
+msgid "Pronouns"
+msgstr "Pronomen"
+
+#: registration/models/helper.py registration/templates/registration/partials/helper_view_data.html
+msgid "Organisation"
+msgstr "Organisation"
 
 #: registration/export/pdf.py:110
 #: registration/templates/registration/admin/helpers_for_job.html:139
@@ -1440,10 +1438,8 @@ msgid "Search helper"
 msgstr "Helfer:in suchen"
 
 #: registration/templates/registration/admin/search_helper.html:12
-msgid "You can use first name, surname, email or phone number of the helper."
-msgstr ""
-"Du kannst den Vornamen, Nachnamen, die E-Mail Adresse oder Telefonnummer der "
-"Helfer:in verwenden."
+msgid "You can search by name, email or phone number."
+msgstr "Du kannst nach Name, E-Mail-Adresse oder Telefonnummer suchen."
 
 #: registration/templates/registration/admin/search_helper.html:15
 msgid "Additionally, you can also enter/scan a badge barcode."
@@ -1639,11 +1635,11 @@ msgstr "Zur öffentlichen Anmeldung"
 #: registration/templates/registration/mail/coordinator.txt:1
 #, python-format
 msgid ""
-"Hello %(firstname)s,\n"
+"Hello %(name)s,\n"
 "\n"
 "you were registered for the following jobs:"
 msgstr ""
-"Hallo %(firstname)s,\n"
+"Hallo %(name)s,\n"
 "\n"
 "du wurdest für folgende Aufgaben angemeldet:"
 
@@ -1695,11 +1691,11 @@ msgstr ""
 #: registration/templates/registration/mail/internal.txt:1
 #, python-format
 msgid ""
-"Hello %(firstname)s,\n"
+"Hello %(name)s,\n"
 "\n"
 "you were registered for the following shifts:"
 msgstr ""
-"Hallo %(firstname)s,\n"
+"Hallo %(name)s,\n"
 "\n"
 "du wurdest für folgende Schichten angemeldet:"
 
@@ -1716,11 +1712,11 @@ msgstr ""
 #: registration/templates/registration/mail/public.txt:1
 #, python-format
 msgid ""
-"Hello %(firstname)s,\n"
+"Hello %(name)s,\n"
 "\n"
 "you registered for the following shifts:"
 msgstr ""
-"Hallo %(firstname)s,\n"
+"Hallo %(name)s,\n"
 "\n"
 "du hast dich für folgende Schichten angemeldet:"
 

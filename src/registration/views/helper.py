@@ -385,7 +385,7 @@ def delete_helper(request, event_url_name, helper_pk, shift_pk, show_all_shifts=
 
     if form.is_valid():
         form.delete()
-        messages.success(request, _("Helper deleted: %(name)s") % {"name": helper.full_name})
+        messages.success(request, _("Helper deleted: %(name)s") % {"name": helper.name})
 
         # TODO: only single shift or completely?
         logger.info(
@@ -436,7 +436,7 @@ def delete_coordinator(request, event_url_name, helper_pk, job_pk):
 
         messages.success(
             request,
-            _("Coordinator %(name)s from job " '"%(jobname)s"') % {"name": helper.full_name, "jobname": job.name},
+            _("Coordinator %(name)s from job " '"%(jobname)s"') % {"name": helper.name, "jobname": job.name},
         )
 
         # redirect to shift

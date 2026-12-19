@@ -16,7 +16,7 @@
 
                     {% for h in helpers %}
                         <tr>
-                            <td><a href="{% url "view_helper" event.url_name h.pk %}">{{ h.full_name }}</a></td>
+                            <td><a href="{% url "view_helper" event.url_name h.pk %}">{{ h.name }}</a></td>
                             <td>{{ h.gifts.deposit }}</td>
                         </tr>
                     {% endfor %}

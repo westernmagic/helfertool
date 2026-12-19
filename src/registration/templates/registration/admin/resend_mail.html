@@ -2,7 +2,7 @@
 {% load i18n django_bootstrap5 icons %}
 
 {% block content %}
-    <h1>{{ helper.full_name }}</h1>
+    <h1>{{ helper.name }}</h1>
 
     <form action="" method="post">
         {% csrf_token %}

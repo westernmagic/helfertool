@@ -132,7 +132,7 @@ class Badge(models.Model):
     def name(self):
         """The name of the badge (for messages in web interface)"""
         if self.helper:
-            return self.helper.full_name
+            return self.helper.name
         else:
             return "{} {}".format(self.firstname, self.surname)
 
@@ -198,13 +198,11 @@ class Badge(models.Model):
     def no_default_role(self):
         return self._get_defaults("no_default_role")
 
-    def get_firstname_text(self):
-        """Return text for surname on badge"""
-        return self.firstname or (self.helper.firstname if self.helper else "")
-
-    def get_surname_text(self):
-        """Return text for surname on badge"""
-        return self.surname or (self.helper.surname if self.helper else "")
+    def get_name_texts(self):
+        """Return the two name slots used by badge templates."""
+        if self.helper and not (self.firstname or self.surname):
+            return self.helper.name, ""
+        return self.firstname, self.surname
 
     def get_job_text(self):
         """Return text for job on badge"""

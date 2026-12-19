@@ -24,8 +24,9 @@ class RegisterForm(forms.ModelForm):
     class Meta:
         model = Helper
         fields = [
-            "firstname",
-            "surname",
+            "name",
+            "pronouns",
+            "organisation",
             "email",
             "mxid",
             "phone",

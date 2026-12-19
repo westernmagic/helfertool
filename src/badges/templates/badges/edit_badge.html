@@ -3,7 +3,7 @@
 
 {% block content %}
     {% if helper %}
-        <h1>{% blocktrans with name=helper.full_name %}Badge for {{ name }}{% endblocktrans %}</h1>
+        <h1>{% blocktrans with name=helper.name %}Badge for {{ name }}{% endblocktrans %}</h1>
     {% else %}
         <h1>{% blocktrans with name=form.instance.firstname %}Special badges for {{ name }}{% endblocktrans %}</h1>
     {% endif %}

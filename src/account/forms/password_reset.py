@@ -51,7 +51,7 @@ class CustomSetPasswordForm(SetPasswordForm):
 
         # sent confirmation mail to user
         context = {
-            "firstname": user.first_name,
+            "name": user.get_full_name(),
             "page_title": settings.PAGE_TITLE,
             "contact_mail": settings.CONTACT_MAIL,
         }

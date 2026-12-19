@@ -56,7 +56,7 @@
                     <li class="list-group-item">
                         <div class="row">
                             <div class="col-12 col-md-4 py-1 text-break">
-                                <a href="{% url 'view_helper' event.url_name helper.pk %}">{{ helper.full_name }}</a>
+                                <a href="{% url 'view_helper' event.url_name helper.pk %}">{{ helper.name }}</a>
                             </div>
                             <div class="col-12 col-md-8 py-1 text-break">
                                 {{ helper.comment | default:"-" }}

@@ -5,18 +5,14 @@ from ..models import Helper
 
 
 class SingleHelperSelectWidget(ModelSelect2Widget):
-    """Select2 widget for a single helper.
-    The search looks at the first and last name."""
+    """Select2 widget that finds a helper by name."""
 
     model = Helper
 
-    search_fields = [
-        "firstname__icontains",
-        "surname__icontains",
-    ]
+    search_fields = ["name__icontains"]
 
     def label_from_instance(self, obj):
-        return obj.full_name
+        return obj.name
 
 
 class ShiftTableWidget(forms.CheckboxSelectMultiple):

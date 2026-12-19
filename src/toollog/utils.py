@@ -77,7 +77,7 @@ def get_extras_with_replacement(record):
 
     # helper
     if hasattr(record, "helper") and record.helper:
-        result = _add_entry(result, "helper_name", record.helper.full_name)
+        result = _add_entry(result, "helper_name", record.helper.name)
         result = _add_entry(result, "helper_pk", record.helper.pk)
 
     # user

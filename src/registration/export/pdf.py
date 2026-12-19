@@ -65,7 +65,7 @@ def table_of_helpers(elements, helpers, event):
 
     for helper in helpers:
         tmp = [
-            par("%s %s" % (helper.firstname, helper.surname)),
+            par(helper.name),
         ]
         if event.ask_shirt:
             tmp.append(par(helper.get_shirt_display()))

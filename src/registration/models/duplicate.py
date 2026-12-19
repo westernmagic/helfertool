@@ -23,4 +23,4 @@ class Duplicate(models.Model):
     )
 
     def __str__(self):
-        return "%s %s" % (self.existing.firstname, self.existing.surname)
+        return self.existing.name

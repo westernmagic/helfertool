@@ -31,8 +31,9 @@ class Helper(models.Model):
 
     Columns:
         :shifts: all shifts of this person
-        :firstname: the firstname
-        :surname: the surname
+        :name: the helper's name
+        :pronouns: optional pronouns
+        :organisation: optional organisation
         :email: the e-mail address
         :phone: phone number
         :comment: optional comment
@@ -49,7 +50,7 @@ class Helper(models.Model):
     """
 
     class Meta:
-        ordering = ["event", "surname", "firstname"]
+        ordering = ["event", "name"]
 
     # choices for food handling inctruction (short texts used internalls, normal ones in registration form)
     INSTRUCTION_NO = "No"
@@ -106,14 +107,21 @@ class Helper(models.Model):
         on_delete=models.CASCADE,
     )
 
-    firstname = models.CharField(
-        max_length=200,
-        verbose_name=_("First name"),
+    name = models.CharField(
+        max_length=401,
+        verbose_name=_("Name"),
     )
 
-    surname = models.CharField(
+    pronouns = models.CharField(
         max_length=200,
-        verbose_name=_("Surname"),
+        blank=True,
+        verbose_name=_("Pronouns"),
+    )
+
+    organisation = models.CharField(
+        max_length=200,
+        blank=True,
+        verbose_name=_("Organisation"),
     )
 
     email = models.EmailField(
@@ -199,7 +207,7 @@ class Helper(models.Model):
     )
 
     def __str__(self):
-        return "%s %s" % (self.firstname, self.surname)
+        return self.name
 
     def get_infection_instruction_short(self):
         """Returns the short description for the infection_instruction field."""
@@ -319,11 +327,6 @@ class Helper(models.Model):
             return self.helpershift_set.filter(present=False, manual_presence=True).exists()
         else:
             return self.helpershift_set.filter(present=False, manual_presence=True, shift=shift).exists()
-
-    @property
-    def full_name(self):
-        """Returns full name of helper"""
-        return "%s %s" % (self.firstname, self.surname)
 
     @property
     def has_to_validate(self):

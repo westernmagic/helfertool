@@ -78,10 +78,29 @@ def _user_flag_changeable(user, flag):
     return True
 
 
-class CreateUserForm(UserCreationForm):
+class _AccountNameForm(forms.ModelForm):
+    name = forms.CharField(label=_("Name"))
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        name = self.instance.get_full_name()
+        self.initial["name"] = name
+        self._name_storage_field = self.instance._meta.get_field("first_name")
+        self.fields["name"].widget.attrs["maxlength"] = max(self._name_storage_field.max_length, len(name))
+
+    def clean_name(self):
+        name = self.cleaned_data["name"]
+        if name != self.initial["name"]:
+            # Store the name without guessing its parts. Leave existing split names intact unless edited.
+            self.instance.first_name = self._name_storage_field.clean(name, self.instance)
+            self.instance.last_name = ""
+        return name
+
+
+class CreateUserForm(UserCreationForm, _AccountNameForm):
     class Meta:
         model = get_user_model()
-        fields = ("username", "email", "first_name", "last_name", "password1", "password2")
+        fields = ("username", "email", "name", "password1", "password2")
         widgets = {
             "username": forms.TextInput(
                 attrs={
@@ -99,9 +118,7 @@ class CreateUserForm(UserCreationForm):
     def __init__(self, *args, **kwargs):
         super(CreateUserForm, self).__init__(*args, **kwargs)
 
-        # compared to the django default, we need some data
-        for f in ("email", "first_name", "last_name"):
-            self.fields[f].required = True
+        self.fields["email"].required = True
 
         # if no_password is set, the password is not required, see clean() for more validation
         for f in ("password1", "password2"):
@@ -131,10 +148,10 @@ class CreateUserForm(UserCreationForm):
         return super(CreateUserForm, self).clean()
 
 
-class EditUserForm(forms.ModelForm):
+class EditUserForm(_AccountNameForm):
     class Meta:
         model = get_user_model()
-        fields = ("first_name", "last_name", "email", "is_active", "is_superuser")
+        fields = ("name", "email", "is_active", "is_superuser")
 
     def __init__(self, *args, **kwargs):
         self._admin_user = kwargs.pop("admin_user")
@@ -144,10 +161,10 @@ class EditUserForm(forms.ModelForm):
         # set attributes for name/email fields
         # if user is local, the fields are required
         # if users is from external idp, the fields cannot be changed
-        for f in ("first_name", "last_name", "email"):
-            if self.instance.has_usable_password():
-                self.fields[f].required = True
-            else:
+        is_local = self.instance.has_usable_password()
+        for f in ("name", "email"):
+            self.fields[f].required = is_local
+            if not is_local:
                 self.fields[f].help_text = _("Managed by external identity provider")
                 self.fields[f].disabled = True
 
