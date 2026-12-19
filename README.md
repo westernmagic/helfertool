@@ -14,6 +14,53 @@ Please have a look at the
 [admin guide](https://docs.helfertool.org/admin/index.html)
 in our documentation.
 
+## Fresh deployment with Docker Compose (`winterkongress`)
+
+Run these steps from a checkout of the `winterkongress` branch with Docker Compose installed.
+
+1. **Prepare `.env`.** Copy the [environment template](.env.example) without overwriting an existing file:
+
+   ```sh
+   (umask 077; set -C; cat .env.example > .env)
+   ```
+
+   Set the four required secrets (`HELFERTOOL_SECRET`, `HELFERTOOL_RABBITMQ_PASSWORD`,
+   `HELFERTOOL_POSTGRES_ADMIN_PASSWORD`, and `HELFERTOOL_DB_PASSWORD`) to separate values
+   generated with `openssl rand -hex 32`. Add:
+
+   ```dotenv
+   HELFERTOOL_IMAGE=ghcr.io/westernmagic/helfertool:winterkongress
+   ```
+
+   SMTP is optional for startup but required to send invitations, registration confirmations,
+   and password reset emails. Fill in the SMTP section of `.env` to enable delivery.
+
+2. **Provide a TLS certificate.** Put the certificate chain in `.tls/fullchain.pem` and
+   the private key in `.tls/privkey.pem`. A self-signed certificate for `localhost` is
+   enough for local testing. For a public deployment, set `HELFERTOOL_HOSTNAME` to your
+   domain, use a trusted certificate, and expose HTTPS through the intended interface or
+   reverse proxy. The default Compose setup binds to loopback only.
+
+3. **Pull the image and start the services.**
+
+   ```sh
+   docker pull --platform linux/amd64 ghcr.io/westernmagic/helfertool:winterkongress
+   docker compose up -d --wait
+   ```
+
+   If the pull is denied, sign in to GHCR with credentials that have package read access.
+   Helfertool runs the database migrations on startup.
+
+4. **Load the default settings and create an admin.**
+
+   ```sh
+   docker compose exec helfertool helfertool init
+   docker compose exec helfertool helfertool manage createsuperuser
+   ```
+
+   Run `init` only for a fresh database. Then sign in at <https://localhost/login/>
+   or at the hostname you configured.
+
 # Environment for development
 
 Please have a look at the
